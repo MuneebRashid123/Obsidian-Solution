@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obsidian Solution: Born from Pressure. Built for Impact.</title>
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="purple-grid-overlay" aria-hidden="true"></div>
+
+    <div id="glow"></div>
+    <div class="purple-grid"></div>
+    <div class="grain"></div>
+
+    <!-- ─── DISCOUNT / WELCOME POPUP (shown AFTER loader finishes) ─── -->
+    <div class="welcome-overlay" id="welcomePopup">
+        <div class="welcome-card">
+            <button class="welcome-close" id="welcomeClose">✕</button>
+            <div class="discount-ring">
+                <div class="discount-num"><b>30%</b><span>OFF Today</span></div>
+            </div>
+            <span class="tagline">Born from Pressure. Built for Impact.</span>
+            <h2>Welcome to <span class="metal-text">Obsidian Solution</span></h2>
+            <p>We forge brands that don't just compete. They command attention. As a first-visit welcome, claim <strong style="color:#ffffff;">30% off</strong> any Website, Design or Marketing package before the offer resets.</p>
+            <div class="welcome-timer" id="welcomeTimer">
+                <div><b id="wHrs">00</b><span>Hrs</span></div>
+                <div><b id="wMin">14</b><span>Min</span></div>
+                <div><b id="wSec">59</b><span>Sec</span></div>
+            </div>
+            <div class="welcome-actions">
+                <a href="https://wa.me/923341243793?text=Hi%2C%20I%27d%20like%20to%20claim%20my%2030%25%20discount." target="_blank" class="btn-wa" id="welcomeClaim">Claim 30% Off →</a>
+                <a href="#pricing" class="btn-ghost" id="welcomeEnter">Enter the Studio</a>
+            </div>
+            <div class="welcome-code">Use code <b>OBSIDIAN30</b> when you message us on WhatsApp.</div>
+        </div>
+    </div>
+
+    <!-- ─── AZAADI SALE POPUP (big centered modal, uses your Azaadi banner artwork) ─── -->
+    <div class="azaadi-popup" id="azaadiPopup">
+        <div class="azaadi-popup-card">
+            <button class="azaadi-popup-close" id="azaadiPopupClose" aria-label="Close Azaadi Sale popup">✕</button>
+            <div class="azaadi-popup-image">
+                <img src="OBSIDIAN_HERO_BANNER__1_.png" alt="Azaadi Sale — grow your business" loading="lazy" />
+                <span class="azaadi-popup-sparkle s1">✦</span>
+                <span class="azaadi-popup-sparkle s2">✦</span>
+                <span class="azaadi-popup-sparkle s3">✦</span>
+            </div>
+            <div class="azaadi-popup-body">
+                <span class="azaadi-popup-badge">🇵🇰 Limited Time · Azaadi Offer</span>
+                <h2>Azaadi Sale is Live!</h2>
+                <p>Celebrate independence with special pricing on brand identity, web builds and growth campaigns — forged with the same precision as Black Obsidian.</p>
+                <div class="azaadi-popup-actions">
+                    <a href="https://wa.me/923341243793?text=Hi%2C%20I%27d%20like%20to%20claim%20the%20Azaadi%20Sale%20discount." target="_blank" class="btn-primary">Claim the Sale →</a>
+                    <a href="#pricing" class="btn-ghost" id="azaadiPopupEnter">See Packages</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── LOADER ─── -->
+    <div id="loader">
+        <div class="loader-rig">
+            <div class="loader-ring outer"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-gem">
+                <img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:54px;height:54px;border-radius:50%;" />
+            </div>
+        </div>
+        <div class="loader-mark">
+            <span class="obsidian-text">OBSIDIAN</span>
+            <span class="obsidian-text" style="animation-delay:0.4s;">&nbsp;SOLUTION</span>
+        </div>
+        <div class="loader-sub">Born from Pressure. Built for Impact.</div>
+        <div class="loader-bar"></div>
+        <div class="loader-pct" id="loaderPct">0%</div>
+    </div>
+
+    <!-- ─── NAV ─── -->
+    <header>
+        <nav>
+            <a href="#top" class="logo">
+                <span class="mark"><img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:34px;height:34px;border-radius:50%;" /></span>
+                <span class="word"><b>OBSIDIAN <em class="metal-text">SOLUTION</em></b><small>Born from Pressure. Built for Impact.</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#who-we-are">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#advanced">Technology</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Forge Your Brand</a>
+            <a href="tel:+923341243793" class="nav-phone">+92 334 1243793</a>
+            <button class="burger" id="burger"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <!-- ─── HERO (static purple/white theme, no photo slider) ─── -->
+    <section class="hero-banner" id="top">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-bg-grid"></div>
+            <div class="hero-bg-orb hero-bg-orb-1"></div>
+            <div class="hero-bg-orb hero-bg-orb-2"></div>
+            <div class="hero-bg-shard"></div>
+        </div>
+        <div class="hero-content">
+            <div class="wrap hero-grid">
+                <div class="hero-text">
+                    <div class="eyebrow">Karachi · Branding · Web · Growth</div>
+                    <h1>Born from Pressure.<br />Built for
+                        <span class="word-rotator" id="wordRotator">
+                            <span class="word-rotator-item is-current">Impact.</span>
+                            <span class="word-rotator-item">Growth.</span>
+                            <span class="word-rotator-item">Culture.</span>
+                            <span class="word-rotator-item">Legacy.</span>
+                        </span>
+                    </h1>
+                    <span class="hero-tagline-pill">✦ Turning Clicks into Culture</span>
+                    <p class="lead">We don't create ordinary brands. We forge identities that people remember, trust, and can't scroll past. Every strategy, every design, every campaign is shaped with precision, just like Black Obsidian.</p>
+                    <div class="hero-ctas">
+                        <a href="#contact" class="btn-primary">Forge Your Brand</a>
+                        <a href="#work" class="btn-ghost">View Our Work</a>
+                        <a href="https://wa.me/923341243793" target="_blank" class="btn-wa">Chat on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="hero-services-panel">
+                    <span class="hero-services-label">What We Do</span>
+                    <div class="hero-services-grid stagger-parent">
+                        <div class="hero-service-chip">
+                            <span class="hero-service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M14 4l-4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <div><b>Web Development</b><span>Fast, scalable, custom-built sites</span></div>
+                        </div>
+                        <div class="hero-service-chip">
+                            <span class="hero-service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H8l-4 4V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="13" cy="10" r="1" fill="currentColor"/><circle cx="17" cy="10" r="1" fill="currentColor"/></svg></span>
+                            <div><b>UI / UX Design</b><span>Interfaces people love to use</span></div>
+                        </div>
+                        <div class="hero-service-chip">
+                            <span class="hero-service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.6 1.5-1.3 0-.4-.2-.7-.4-1-.2-.3-.4-.6-.4-1 0-.8.7-1.4 1.5-1.4H16a4 4 0 0 0 4-4c0-5-3.8-9-8-9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="8" r="1" fill="currentColor"/></svg></span>
+                            <div><b>Graphic Design</b><span>Brand identity that stands out</span></div>
+                        </div>
+                        <div class="hero-service-chip">
+                            <span class="hero-service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                            <div><b>Digital Marketing</b><span>Campaigns built on real numbers</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-cue"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- ─── MAIN BANNER (auto-sliding banner using your artwork, purple + white) ─── -->
+    <section class="main-banner reveal" id="offers">
+        <div class="wrap">
+            <div class="mb-slider" id="mainBanner">
+                <div class="mb-track" id="mbTrack">
+                    <div class="mb-slide"><img src="HERO_BANNER_30__OFF.png" alt="Up to 30% off — grow your business" loading="lazy" /></div>
+                    <div class="mb-slide"><img src="OBSIDIAN_HERO_BANNER__1_.png" alt="Azaadi Sale — grow your business" loading="lazy" /></div>
+                </div>
+
+                <button class="mb-arrow mb-prev" id="mbPrev" aria-label="Previous slide">‹</button>
+                <button class="mb-arrow mb-next" id="mbNext" aria-label="Next slide">›</button>
+                <div class="mb-dots" id="mbDots">
+                    <button class="active" data-mdot="0" aria-label="Slide 1"></button>
+                    <button data-mdot="1" aria-label="Slide 2"></button>
+                </div>
+
+                <div class="mb-caption">
+                    <div class="mb-caption-inner">
+                        <span class="mb-tag" id="mbTag">Limited Time</span>
+                        <h3 id="mbTitle">Up to 30% Off — Grow Your Business</h3>
+                        <p id="mbDesc">Grab our biggest discount on Website, Design &amp; Marketing packages.</p>
+                    </div>
+                    <a href="https://wa.me/923341243793?text=Hi%2C%20I%27d%20like%20to%20claim%20my%2030%25%20discount%20(code%20OBSIDIAN30)." target="_blank" class="mb-btn" id="mbBtn">Claim 30% Off →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TRUSTED STRIP ─── -->
+    <div class="trusted-strip reveal">
+        <div class="label">Trusted by teams building ambitious brands</div>
+        <div class="trusted-track">
+            <span>NOVA RETAIL</span><span>FERRO COFFEE</span><span>LUMEN FITNESS</span><span>PATHLY</span><span>KIRAANA CO.</span><span>VERVE STUDIO</span><span>ORBIT LOGISTICS</span><span>SANDAL &amp; CO.</span>
+            <span>NOVA RETAIL</span><span>FERRO COFFEE</span><span>LUMEN FITNESS</span><span>PATHLY</span><span>KIRAANA CO.</span><span>VERVE STUDIO</span><span>ORBIT LOGISTICS</span><span>SANDAL &amp; CO.</span>
+        </div>
+    </div>
+
+    <!-- ─── IMPACT BANNER ─── -->
+    <div class="impact-banner">
+        <div class="impact-track">
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+            <span><i></i>Born from Pressure<em>.</em> Built for Impact<em>.</em></span>
+        </div>
+    </div>
+
+    <!-- ─── WHO WE ARE (ADVANCED WITH IMAGE) ─── -->
+    <section class="reveal who-section" id="who-we-are">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5.2 4.9L18 21l-6-3.5L6 21l1.2-6.6L2 9.5l7-1z"/></svg>
+                </div>
+                <span class="tag">Who We Are</span>
+                <h2>We Are <span class="metal-text">Obsidian Solution</span>.</h2>
+                <p style="margin-left:auto;margin-right:auto;">Not another digital agency. We are a branding and growth studio inspired by the rarest volcanic glass on Earth. Black Obsidian isn't made in comfort. It is born under extreme heat, pressure, and transformation. That's exactly how remarkable brands are built. We believe every successful business deserves more than marketing. It deserves an identity.</p>
+            </div>
+            <div class="who-grid reveal">
+                <div class="who-image-wrap">
+                    <img src="https://images.pexels.com/photos/3183183/pexels-photo-3183183.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Obsidian Solution team at work" loading="lazy" />
+                    <div class="who-overlay"></div>
+                    <div class="who-badge-float">
+                        <img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:32px;height:32px;border-radius:50%;" />
+                        <div>
+                            <strong>Obsidian Solution</strong>
+                            <span>Born from Pressure · Built for Impact</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="who-badges stagger-parent">
+                    <div class="who-badge">
+                        <b>Every Icon Starts Beneath the Surface</b>
+                        <span>Before the attention, before the followers, before the revenue, there is uncertainty, pressure, and countless ideas waiting to become something unforgettable. That's where Obsidian Solution begins.</span>
+                    </div>
+                    <div class="who-badge">
+                        <b>Our Mission</b>
+                        <span>To build brands that don't compete for attention. They command it.</span>
+                    </div>
+                    <div class="who-badge">
+                        <b>Our Vision</b>
+                        <span>To become the agency known for transforming ambitious businesses into unforgettable brands through strategy, creativity, and innovation.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FULL BANNER ─── -->
+    <div class="full-banner" style="background-image:url('https://images.pexels.com/photos/2246476/pexels-photo-2246476.jpeg?auto=compress&cs=tinysrgb&w=1800&h=800&fit=crop');">
+        <div class="fb-shade"></div>
+        <div class="fb-content reveal">
+            <div class="eyebrow" style="justify-content:center;">Born in Fire</div>
+            <h2>Black Obsidian forms when molten lava cools rapidly under intense conditions. <span class="metal-text">Nature turns pressure into perfection. We do the same for brands.</span></h2>
+            <a href="#contact" class="btn-primary">Start Your Project</a>
+        </div>
+    </div>
+
+    <!-- ─── PROMO BANNER ─── -->
+    <div class="promo-banner" id="promoBanner">
+        <div class="promo-slide active" style="background-image:url('https://images.pexels.com/photos/7651804/pexels-photo-7651804.jpeg?auto=compress&cs=tinysrgb&w=1600&h=700&fit=crop')"><div class="promo-shade"></div></div>
+        <div class="promo-slide" style="background-image:url('https://images.pexels.com/photos/174938/pexels-photo-174938.jpeg?auto=compress&cs=tinysrgb&w=1600&h=700&fit=crop')"><div class="promo-shade"></div></div>
+        <div class="promo-slide" style="background-image:url('https://images.pexels.com/photos/31738798/pexels-photo-31738798.jpeg?auto=compress&cs=tinysrgb&w=1600&h=700&fit=crop')"><div class="promo-shade"></div></div>
+        <div class="promo-slide" style="background-image:url('https://images.pexels.com/photos/5582592/pexels-photo-5582592.jpeg?auto=compress&cs=tinysrgb&w=1600&h=700&fit=crop')"><div class="promo-shade"></div></div>
+        <div class="promo-content">
+            <div class="promo-text">
+                <div class="eyebrow">Full-Funnel Marketing</div>
+                <h3>Strategy sessions that turn goals into a launch plan.</h3>
+                <p>From the first whiteboard sketch to the ad dashboard, we plan campaigns around numbers, not guesses.</p>
+                <a href="#contact" class="btn-primary">Book a Strategy Call</a>
+            </div>
+        </div>
+        <div class="promo-dots">
+            <button class="active" data-pdot="0"></button>
+            <button data-pdot="1"></button>
+            <button data-pdot="2"></button>
+            <button data-pdot="3"></button>
+        </div>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <section class="reveal" id="about">
+        <div class="wrap about-grid">
+            <div class="about-img-wrap reveal">
+                <div class="about-img">
+                    <img src="https://images.pexels.com/photos/7437501/pexels-photo-7437501.jpeg?auto=compress&cs=tinysrgb&w=900&h=1100&fit=crop" alt="Obsidian Solution team at work" loading="lazy" />
+                </div>
+                <div class="about-badge"><b class="metal-text">4+</b><span>Years Cutting Brands</span></div>
+            </div>
+            <div class="about-text reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M20 18H6.5A2.5 2.5 0 0 0 4 20.5"/></svg></div>
+                <span class="tag">Our Story</span>
+                <h2 style="font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;margin-bottom:22px;">Every Icon Starts <span style="color:#fff;">Beneath the Surface</span>.</h2>
+                <p>Before the attention. Before the followers. Before the revenue. There is uncertainty. There is pressure. There are countless ideas waiting to become something unforgettable. That's where Obsidian Solution begins.</p>
+                <p>We transform chaos into clarity. Pressure into precision. Ideas into iconic brands. Today we're a six-person studio covering strategy, design, development and growth under one roof, working with founders and small businesses who want work that actually looks and performs like it cost more than it did.</p>
+                <div class="about-quote">"Good design shouldn't just look sharp. It should convert."</div>
+                <div class="about-mini-stats">
+                    <div><b class="count-up metal-text" data-target="120" data-suffix="+">0</b><span>Projects delivered</span></div>
+                    <div><b class="count-up metal-text" data-target="40" data-suffix="+">0</b><span>Brands built</span></div>
+                    <div><b class="count-up metal-text" data-target="3.4" data-decimal="1" data-suffix="x">0</b><span>Avg. lead growth</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── OUR PHILOSOPHY ─── -->
+    <section class="reveal" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+                <span class="tag">Our Philosophy</span>
+                <h2>Pressure creates greatness. Clarity creates confidence.</h2>
+                <p style="margin-left:auto;margin-right:auto;">Precision creates impact. Consistency creates trust. Culture creates growth.</p>
+            </div>
+            <div class="why-grid reveal stagger-parent">
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h4>Precision</h4><p>Every pixel. Every word. Every decision has purpose.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3l1.4 4.2L18 8.6l-4.2 1.4L12 14l-1.4-4-4.2-1.4L10.6 7.2z"/><path d="M19 15l.7 2.1L22 18l-2.1.7L19 21l-.7-2.1L16 18l2.1-.7z"/></svg></div><h4>Creativity</h4><p>We don't copy trends. We create conversations.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2c3 3 4.5 6 4.5 9a4.5 4.5 0 0 1-9 0C7.5 8 9 5 12 2z"/><path d="M9.5 18.5 12 22l2.5-3.5"/></svg></div><h4>Innovation</h4><p>Yesterday's strategy won't build tomorrow's brand.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M3 20c.6-2.8 2.4-4.5 5-4.5s4.4 1.7 5 4.5"/><path d="M11 20c.6-2.8 2.4-4.5 5-4.5s4.4 1.7 5 4.5"/></svg></div><h4>Partnership</h4><p>Your success becomes our success.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── WHY CHOOSE US ─── -->
+    <section class="reveal" style="padding-top:100px;padding-bottom:100px;">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <span class="tag">Why Obsidian Solution</span>
+                <h2>We combine creativity, technology and strategy.</h2>
+                <p style="margin-left:auto;margin-right:auto;">Our focus is on quality, innovation, and long-term partnerships that help businesses grow with confidence.</p>
+            </div>
+            <div class="why-showcase">
+                <div class="brand-showcase-panel reveal-left">
+                    <img class="showcase-cover" src="https://images.pexels.com/photos/29457406/pexels-photo-29457406.jpeg?auto=compress&cs=tinysrgb&w=1000&h=900&fit=crop" alt="Obsidian Solution creative technology workspace" loading="lazy" />
+                </div>
+                <div class="why-counters reveal-right">
+                    <div class="counter-row">
+                        <div><b class="count-up metal-text" data-target="10" data-suffix="+">0</b><span>Years Of Experience</span></div>
+                        <div><b class="count-up metal-text" data-target="150" data-suffix="+">0</b><span>Success Projects</span></div>
+                        <div><b class="count-up metal-text" data-target="15" data-suffix="+">0</b><span>Brands Forged</span></div>
+                        <div><b class="count-up metal-text" data-target="5" data-suffix="">0</b><span>Modern Offices</span></div>
+                    </div>
+                    <p style="color:var(--ink-dim);margin-top:26px;line-height:1.7;">A decade of shipping work that holds up, precision craft spread across design, development, and growth, still cutting every project to fit the brand it's for.</p>
+                </div>
+            </div>
+            <div class="why-grid reveal stagger-parent">
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 9.5 9 21l-6 1 1-6z"/><path d="M13 5 19 11"/></svg></div><h4>Precision Craft</h4><p>Every project is custom-built to your brand: no recycled templates, no copy-paste designs.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M17 6.5c0-1.9-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/></svg></div><h4>Transparent Pricing</h4><p>Clear packages with no hidden costs, so you always know exactly what you're paying for.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><h4>Fast Turnaround</h4><p>Most websites launch within 7–14 days, so you start seeing results sooner, not later.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M20 14v3a2 2 0 0 1-2 2h-1"/><rect x="3" y="13" width="4" height="6" rx="1.4"/><rect x="17" y="13" width="4" height="6" rx="1.4"/></svg></div><h4>Dedicated Support</h4><p>A real point of contact from kickoff to launch, and beyond, with ongoing support plans.</p></div>
+            </div>
+            <div class="advanced-grid reveal stagger-parent" style="margin-top:50px;">
+                <div class="advanced-card">
+                    <span class="adv-num">01 / Discovery</span>
+                    <h4>Research Before Design</h4>
+                    <p>We audit your market and competitors first, so every decision after that is backed by evidence, not opinion.</p>
+                    <div class="adv-bars"><i style="height:35%;"></i><i style="height:60%;animation-delay:.15s;"></i><i style="height:45%;animation-delay:.3s;"></i><i style="height:80%;animation-delay:.45s;"></i><i style="height:55%;animation-delay:.6s;"></i><i style="height:70%;animation-delay:.75s;"></i></div>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">02 / Strategy</span>
+                    <h4>Goals-First Roadmap</h4>
+                    <p>Every deliverable ties back to a measurable business goal: traffic, leads or sales, not just aesthetics.</p>
+                    <div class="advanced-badge-row"><span>Market Audit</span><span>Positioning</span><span>Growth Plan</span></div>
+                </div>
+                <div class="advanced-card wide">
+                    <div>
+                        <span class="adv-num">03 / Execution</span>
+                        <h4>One Team, Every Discipline</h4>
+                        <p>Design, development, content and ads run in parallel under one roof, so nothing gets lost between departments or agencies.</p>
+                    </div>
+                    <div class="adv-radar"></div>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">04 / Growth Loop</span>
+                    <h4>Optimize After Launch</h4>
+                    <p>We keep testing and refining post-launch, so performance compounds instead of flatlining after handover.</p>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">05 / Communication</span>
+                    <h4>No Black-Box Updates</h4>
+                    <p>Weekly check-ins and a shared progress board mean you always know what's shipping next, not just what shipped last.</p>
+                    <div class="advanced-badge-row"><span>Weekly Check-ins</span><span>Shared Board</span><span>Direct Access</span></div>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">06 / Reliability</span>
+                    <h4>Deadlines That Hold</h4>
+                    <p>Realistic timelines set upfront and tracked openly, so launch dates don't quietly slip on you.</p>
+                    <div class="adv-bars"><i style="height:50%;"></i><i style="height:70%;animation-delay:.15s;"></i><i style="height:40%;animation-delay:.3s;"></i><i style="height:85%;animation-delay:.45s;"></i><i style="height:60%;animation-delay:.6s;"></i><i style="height:75%;animation-delay:.75s;"></i></div>
+                </div>
+            </div>
+            <ul class="check-pills reveal stagger-parent">
+                <li>Strategy before design</li>
+                <li>Creativity with purpose</li>
+                <li>Premium execution</li>
+                <li>Data-driven decisions</li>
+                <li>Transparent communication</li>
+                <li>Long-term partnerships</li>
+                <li>Human-first branding</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section class="reveal" id="services" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg></div>
+                <span class="tag">What We Do</span>
+                <h2>Seven services, one <span class="metal-text">sharp</span> studio.</h2>
+                <p>From the first spark of discovery to the aftershock of scale, we design, build and grow your brand under a single roof.</p>
+            </div>
+            <div class="services-grid reveal stagger-parent">
+                <div class="service-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></div><div class="stub">01: Spark</div><h3>Brand Discovery</h3><p>Finding your purpose, audience, and positioning before a single pixel is placed.</p></div>
+                <div class="service-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 3 3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5 9 3z"/><path d="M9 3v15M15 5.5v15"/></svg></div><div class="stub">02: Magma</div><h3>Brand Strategy</h3><p>Building the foundation before the launch: the blueprint every other decision sits on.</p></div>
+                <div class="service-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 4 9.5 14.5 6 18l3.5-3.5L20 4z"/><path d="M20 4c.8 1.5.8 3-1 4.8"/><path d="M4 20h6"/></svg></div><div class="stub">03: Lava Flow</div><h3>Content Creation</h3><p>Content designed to stop the scroll, built around your voice and your audience.</p></div>
+                <div class="service-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2l6 6-6 14L6 8z"/><path d="M6 8h12M9.5 8 12 22M14.5 8 12 22"/></svg></div><div class="stub">04: Obsidian</div><h3>Premium Brand Identity</h3><p>Logo, colors, typography, voice, guidelines, and a complete visual identity system.</p></div>
+                <div class="service-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 11v2l3 .7V14l12 4V6L6 10v.3z"/><path d="M6 14v4a1.5 1.5 0 0 0 3 0v-3"/><path d="M18 8v8"/></svg></div><div class="stub">05: Eruption</div><h3>Campaign Launch</h3><p>Performance marketing, paid ads, and campaign execution engineered to convert.</p></div>
+                <div class="service-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div class="stub">06: Aftershock</div><h3>Growth &amp; Scaling</h3><p>Scaling businesses through optimization and growth systems that compound.</p></div>
+                <div class="service-card centered"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10.5" r="2.4"/><path d="M3.5 19c.6-3 2.6-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15 15c2.4.2 4 1.7 4.5 4"/></svg></div><div class="stub">07: Echo</div><h3>Community &amp; Retention</h3><p>Building loyal communities that keep coming back, long after the first sale.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── MARQUEE ─── -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <span><i></i>WEBSITE DESIGN</span><span><i></i>BRAND IDENTITY</span><span><i></i>SOCIAL MEDIA ADS</span><span><i></i>SEO &amp; GROWTH</span><span><i></i>UI / UX</span><span><i></i>CONTENT STRATEGY</span><span><i></i>E-COMMERCE</span><span><i></i>MOTION GRAPHICS</span>
+        </div>
+    </div>
+
+    <!-- ─── ADVANCED TECHNOLOGY SECTION ─── -->
+    <section class="reveal advanced-section" id="advanced">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8" rx="1"/><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+                <span class="tag">Advanced Capability</span>
+                <h2>Real engineering behind the design work.</h2>
+                <p>Beyond visuals: a stack built for speed, tracking and automation, so every brand we forge is backed by real infrastructure, not just good taste.</p>
+            </div>
+            <div class="advanced-grid reveal stagger-parent">
+                <div class="advanced-card">
+                    <span class="adv-num">01 / Performance</span>
+                    <h4>Sub-2s Load Times</h4>
+                    <p>Every build is optimized for Core Web Vitals: compressed assets, lazy loading and CDN delivery baked in from day one.</p>
+                    <div class="adv-bars"><i style="height:35%;"></i><i style="height:60%;animation-delay:.15s;"></i><i style="height:45%;animation-delay:.3s;"></i><i style="height:80%;animation-delay:.45s;"></i><i style="height:55%;animation-delay:.6s;"></i><i style="height:70%;animation-delay:.75s;"></i></div>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">02 / Automation</span>
+                    <h4>Marketing Automation</h4>
+                    <p>WhatsApp, email and CRM flows wired together so leads get followed up automatically, not lost in a spreadsheet.</p>
+                    <div class="advanced-badge-row"><span>WhatsApp API</span><span>CRM Sync</span><span>Auto-Reply</span></div>
+                </div>
+                <div class="advanced-card wide">
+                    <div>
+                        <span class="adv-num">03 / Intelligence</span>
+                        <h4>Live Analytics Dashboard</h4>
+                        <p>Every launch ships with a tracking layer: traffic, conversions and campaign spend visible in one dashboard, updated in real time.</p>
+                    </div>
+                    <div class="adv-radar"></div>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">04 / Security</span>
+                    <h4>Hardened by Default</h4>
+                    <p>SSL, daily backups and hosting hardening are standard on every project, not an upsell.</p>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">05 / Scalability</span>
+                    <h4>Built to Grow</h4>
+                    <p>Component-based builds on modern frameworks mean new pages, features and integrations ship fast, without a rebuild.</p>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">06 / SEO Engine</span>
+                    <h4>Search-Ready Architecture</h4>
+                    <p>Clean semantic markup, structured data and technical SEO applied at build time, not bolted on after launch.</p>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">07 / AI Layer</span>
+                    <h4>AI-Assisted Workflows</h4>
+                    <p>Smart chat replies, content drafting and ad-copy generation built into your stack, so response times stay fast around the clock.</p>
+                </div>
+                <div class="advanced-card">
+                    <span class="adv-num">08 / QA</span>
+                    <h4>Cross-Device Testing</h4>
+                    <p>Every build is checked across real phones, tablets and browsers before launch, so there are no surprise layout breaks after handover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── ADVANCED GROWTH INFRASTRUCTURE ─── -->
+    <section class="reveal advanced-section" id="growth-tech">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+                <span class="tag">Growth Infrastructure</span>
+                <h2>The systems that keep a brand compounding after launch.</h2>
+                <p>Design and development get a brand live. This is the layer that keeps it converting, ranking and scaling long after the first release.</p>
+            </div>
+            <div class="advanced-grid reveal stagger-parent">
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/><path d="m13 9 3 3-3 3"/></svg></div>
+                    <span class="adv-num">09 / Data Pipeline</span>
+                    <h4>Unified Customer Data</h4>
+                    <p>Orders, leads and WhatsApp conversations feed into one pipeline, so every campaign is built on real customer behavior instead of guesswork.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 4h16l-6 8v6l-4 2v-8z"/></svg></div>
+                    <span class="adv-num">10 / Conversion</span>
+                    <h4>A/B Tested Funnels</h4>
+                    <p>Landing pages and checkout flows are split-tested continuously, so the highest-converting version is always the one live.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></div>
+                    <span class="adv-num">11 / API Layer</span>
+                    <h4>Payments &amp; Delivery Hooks</h4>
+                    <p>Cash on Delivery, card gateways and courier APIs plug straight into checkout, so orders route themselves without manual entry.</p>
+                    <div class="advanced-badge-row"><span>COD Flows</span><span>Payment Gateways</span><span>Courier API</span></div>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div>
+                    <span class="adv-num">12 / Reporting</span>
+                    <h4>Weekly Growth Snapshots</h4>
+                    <p>A short, plain-language report lands every week: what moved, what didn't, and what we're changing next.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/></svg></div>
+                    <span class="adv-num">13 / Uptime</span>
+                    <h4>99.9% Monitored Uptime</h4>
+                    <p>Automated monitoring and alerting catch issues before customers do, with hosting built to handle traffic spikes from campaigns.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
+                    <span class="adv-num">14 / Iteration</span>
+                    <h4>Continuous Optimization</h4>
+                    <p>Nothing ships and gets forgotten. Every project rolls into a monthly cycle of small, compounding improvements.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 4 5.5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5.5-4-8s1.5-5.5 4-8z"/></svg></div>
+                    <span class="adv-num">15 / Localization</span>
+                    <h4>Multi-Language Ready</h4>
+                    <p>Urdu and English content flows, RTL-friendly layouts and regional targeting, built for brands selling across Pakistan.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.2 8 3 4.5 6.5 4.3 8.7 4.1 10.7 5.3 12 7c1.3-1.7 3.3-2.9 5.5-2.7 3.5.2 5.3 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg></div>
+                    <span class="adv-num">16 / Retention</span>
+                    <h4>Lifecycle Messaging</h4>
+                    <p>Abandoned-cart nudges, re-order reminders and loyalty flows on WhatsApp and email keep customers coming back.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── ADVANCED TRUST & SUPPORT LAYER ─── -->
+    <section class="reveal advanced-section" id="trust-layer">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <span class="tag">Trust &amp; Support</span>
+                <h2>What happens after handover matters just as much.</h2>
+                <p>No black-box delivery, no disappearing act after launch. This is how we keep you in control and covered, long term.</p>
+            </div>
+            <div class="advanced-grid reveal stagger-parent">
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 11 2 2 4-4"/><path d="M8 16h8"/></svg></div>
+                    <span class="adv-num">17 / Onboarding</span>
+                    <h4>Structured Kickoff</h4>
+                    <p>A brand audit, access checklist and shared project board from day one, so nothing gets missed before work even starts.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                    <span class="adv-num">18 / Staging</span>
+                    <h4>Review Before Live</h4>
+                    <p>Every build ships to a private staging link first, so you approve it before anything goes public.</p>
+                    <div class="advanced-badge-row"><span>Private Preview</span><span>Client Approval</span><span>Version Log</span></div>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 8 12 4l9 4-9 4-9-4z"/><path d="M3 8v9l9 4 9-4V8"/><path d="M12 12v9"/></svg></div>
+                    <span class="adv-num">19 / Handover</span>
+                    <h4>Full Documentation, No Lock-In</h4>
+                    <p>Credentials, source files and a recorded walkthrough are handed over on delivery. The brand and its assets are always yours, never held hostage.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></div>
+                    <span class="adv-num">20 / Support SLA</span>
+                    <h4>Defined Response Windows</h4>
+                    <p>Bug fixes and urgent issues get a committed response time, not an open-ended "we'll get to it."</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+                    <span class="adv-num">21 / Backups</span>
+                    <h4>Daily Automated Backups</h4>
+                    <p>Version history is kept automatically, so a bad edit, plugin conflict or crash never means starting from zero.</p>
+                </div>
+                <div class="advanced-card">
+                    <div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+                    <span class="adv-num">22 / Access Control</span>
+                    <h4>Role-Based Team Access</h4>
+                    <p>Staff logins are scoped to exactly what each person needs, so your admin panel stays clean and accountable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TECHNOLOGIES ─── -->
+    <section class="reveal tech-section" id="technologies" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head reveal-right">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M8 3 3 12l5 9M16 3l5 9-5 9M14 3l-4 18"/></svg></div>
+                <span class="tag">Our Stack</span>
+                <h2>Technologies we build with.</h2>
+                <p>Real, production-grade tools, not a buzzword slide. Here's what's actually running under the hood of every project.</p>
+            </div>
+
+            <div class="tech-groups reveal stagger-parent">
+                <div class="tech-group">
+                    <h5>Frontend &amp; Web</h5>
+                    <div class="tech-grid">
+                        <div class="tech-chip"><span class="tech-ico">&lt;/&gt;</span>HTML5 / CSS3</div>
+                        <div class="tech-chip"><span class="tech-ico">JS</span>JavaScript</div>
+                        <div class="tech-chip"><span class="tech-ico">⚛</span>React</div>
+                        <div class="tech-chip"><span class="tech-ico">▲</span>Next.js</div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h5>E-commerce &amp; CMS</h5>
+                    <div class="tech-grid">
+                        <div class="tech-chip"><span class="tech-ico">🛍</span>Shopify</div>
+                        <div class="tech-chip"><span class="tech-ico">W</span>WordPress</div>
+                        <div class="tech-chip"><span class="tech-ico">🛒</span>WooCommerce</div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h5>Design</h5>
+                    <div class="tech-grid">
+                        <div class="tech-chip"><span class="tech-ico">F</span>Figma</div>
+                        <div class="tech-chip"><span class="tech-ico">Ai</span>Illustrator</div>
+                        <div class="tech-chip"><span class="tech-ico">Ps</span>Photoshop</div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h5>Automation &amp; Messaging</h5>
+                    <div class="tech-grid">
+                        <div class="tech-chip"><span class="tech-ico">💬</span>WhatsApp Business API</div>
+                        <div class="tech-chip"><span class="tech-ico">◎</span>Meta Ads Manager</div>
+                        <div class="tech-chip"><span class="tech-ico">⚡</span>Zapier / Make</div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h5>Data &amp; Analytics</h5>
+                    <div class="tech-grid">
+                        <div class="tech-chip"><span class="tech-ico">📈</span>Google Analytics</div>
+                        <div class="tech-chip"><span class="tech-ico">GTM</span>Tag Manager</div>
+                        <div class="tech-chip"><span class="tech-ico">◈</span>CRM Tools</div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h5>Payments &amp; Delivery</h5>
+                    <div class="tech-grid">
+                        <div class="tech-chip"><span class="tech-ico">₨</span>Cash on Delivery</div>
+                        <div class="tech-chip"><span class="tech-ico">$</span>Card Gateways</div>
+                        <div class="tech-chip"><span class="tech-ico">📦</span>Courier APIs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── INDUSTRIES ─── -->
+    <section class="reveal">
+        <div class="wrap">
+            <div class="section-head reveal-right">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z"/></svg></div>
+                <span class="tag">Who We Work With</span>
+                <h2>Industries we've cut work for.</h2>
+                <p>Different market, same sharp process. Here's where the studio spends most of its time.</p>
+            </div>
+            <div class="industry-grid reveal stagger-parent">
+                <div class="industry-card"><span class="ico"><svg class="icon-svg-sm" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2 3h2l2.2 11.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20 7H5.2"/></svg></span><span>E-commerce</span></div>
+                <div class="industry-card"><span class="ico"><svg class="icon-svg-sm" viewBox="0 0 24 24"><path d="M12 3a2.2 2.2 0 0 0-4 1.3L3 8l2 3 3-1.6V21h8V9.4L19 11l2-3-5-3.7A2.2 2.2 0 0 0 12 3z"/></svg></span><span>Fashion</span></div>
+                <div class="industry-card"><span class="ico"><svg class="icon-svg-sm" viewBox="0 0 24 24"><path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M8 9v12"/><path d="M17 3c-2 1.2-2 3-2 5s0 3.8 2 5 2-3 2-3V3z"/></svg></span><span>Food &amp; Beverage</span></div>
+                <div class="industry-card"><span class="ico"><svg class="icon-svg-sm" viewBox="0 0 24 24"><path d="M4 9v6M2 10.5v3M20 9v6M22 10.5v3"/><path d="M7 12h10"/><path d="M6 8v8M18 8v8"/></svg></span><span>Fitness</span></div>
+                <div class="industry-card"><span class="ico"><svg class="icon-svg-sm" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span>Real Estate</span></div>
+                <div class="industry-card"><span class="ico"><svg class="icon-svg-sm" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></span><span>Tech Startups</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FEATURED IN ─── -->
+    <div class="featured-strip reveal">
+        <div class="label">As Featured In</div>
+        <div class="featured-track">
+            <span>TECHJUICE</span><span>BRANDSYNARIO</span><span>PROFIT BY PAKISTAN TODAY</span><span>AURORA MAGAZINE</span><span>DAWN IMAGES</span><span>MARKETING WEEK ASIA</span>
+            <span>TECHJUICE</span><span>BRANDSYNARIO</span><span>PROFIT BY PAKISTAN TODAY</span><span>AURORA MAGAZINE</span><span>DAWN IMAGES</span><span>MARKETING WEEK ASIA</span>
+        </div>
+    </div>
+
+    <!-- ─── WORK SLIDER ─── -->
+    <section class="reveal work-section" id="work" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/></svg></div>
+                <span class="tag">Selected Work</span>
+                <h2>Recent facets of our craft.</h2>
+                <p>Every project tells a story of transformation. A glimpse at the websites, campaigns and identities we've shipped for clients across industries.</p>
+            </div>
+            <div class="slider reveal">
+                <div class="slides" id="slides">
+                    <div class="slide"><img src="https://images.pexels.com/photos/574087/pexels-photo-574087.jpeg?auto=compress&cs=tinysrgb&w=1200&h=700&fit=crop" alt="Website project" loading="lazy" /><div class="slide-overlay"><span class="slide-tag">Web Development</span><h3>Nova Retail: E-commerce Rebuild</h3><p>A full storefront rebuild that lifted checkout conversion by 34% in the first quarter.</p></div></div>
+                    <div class="slide"><img src="https://images.pexels.com/photos/5582862/pexels-photo-5582862.jpeg?auto=compress&cs=tinysrgb&w=1200&h=700&fit=crop" alt="Branding project" loading="lazy" /><div class="slide-overlay"><span class="slide-tag">Brand Identity</span><h3>Ferro Coffee: Full Brand System</h3><p>Logo, packaging and a warehouse-to-café visual language built from the ground up.</p></div></div>
+                    <div class="slide"><img src="https://images.pexels.com/photos/7688435/pexels-photo-7688435.jpeg?auto=compress&cs=tinysrgb&w=1200&h=700&fit=crop" alt="Marketing campaign" loading="lazy" /><div class="slide-overlay"><span class="slide-tag">Digital Marketing</span><h3>Lumen Fitness: Growth Campaign</h3><p>Cross-platform ad campaign that scaled monthly leads from 200 to 1,850.</p></div></div>
+                    <div class="slide"><img src="https://images.pexels.com/photos/7662057/pexels-photo-7662057.jpeg?auto=compress&cs=tinysrgb&w=1200&h=700&fit=crop" alt="App UI project" loading="lazy" /><div class="slide-overlay"><span class="slide-tag">UI / UX Design</span><h3>Pathly: Booking App Interface</h3><p>A ground-up interface redesign that cut booking time down to under 40 seconds.</p></div></div>
+                </div>
+                <div class="slider-arrows"><button class="arrow-btn" id="prevSlide">‹</button><button class="arrow-btn" id="nextSlide">›</button></div>
+                <div class="slider-nav" id="sliderDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CASE STUDIES / DETAILED PORTFOLIO ─── -->
+    <section class="reveal" id="case-studies">
+        <div class="wrap">
+            <div class="section-head reveal-right">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13h6M9 16.5h6M9 9.5h2"/></svg></div>
+                <span class="tag">Case Studies</span>
+                <h2>Results, not just visuals.</h2>
+                <p>A closer look at the challenge, the approach, and the outcome behind a few of our favorite projects.</p>
+            </div>
+            <div class="portfolio-detail-grid reveal stagger-parent">
+
+                <article class="portfolio-detail-card">
+                    <div class="pd-cover"><img src="https://images.pexels.com/photos/574087/pexels-photo-574087.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop" alt="Nova Retail e-commerce project cover" loading="lazy" /><span class="pd-metric metal-text">+34%<small>Checkout Conversion</small></span></div>
+                    <div class="pd-body">
+                        <div class="pd-top"><h3>Nova Retail: E-commerce Rebuild</h3><span class="pd-industry">E-commerce &amp; Retail</span></div>
+                        <p class="pd-client">Client: Nova Retail</p>
+                        <div class="pd-tags"><span>Web Development</span><span>UI / UX</span><span>Checkout Optimization</span></div>
+                        <div class="pd-tags pd-tech"><span>Shopify</span><span>WhatsApp API</span><span>Meta Pixel</span></div>
+                        <button class="btn-ghost pd-open" data-project="nova-retail">View Case Study →</button>
+                    </div>
+                </article>
+
+                <article class="portfolio-detail-card">
+                    <div class="pd-cover"><img src="https://images.pexels.com/photos/5582862/pexels-photo-5582862.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop" alt="Ferro Coffee brand identity project cover" loading="lazy" /><span class="pd-metric metal-text">6+<small>Touchpoints Unified</small></span></div>
+                    <div class="pd-body">
+                        <div class="pd-top"><h3>Ferro Coffee: Full Brand System</h3><span class="pd-industry">Food &amp; Beverage</span></div>
+                        <p class="pd-client">Client: Ferro Coffee</p>
+                        <div class="pd-tags"><span>Brand Strategy</span><span>Logo Design</span><span>Packaging</span></div>
+                        <div class="pd-tags pd-tech"><span>Illustrator</span><span>Figma</span><span>Print Production</span></div>
+                        <button class="btn-ghost pd-open" data-project="ferro-coffee">View Case Study →</button>
+                    </div>
+                </article>
+
+                <article class="portfolio-detail-card">
+                    <div class="pd-cover"><img src="https://images.pexels.com/photos/7688435/pexels-photo-7688435.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop" alt="Lumen Fitness growth campaign project cover" loading="lazy" /><span class="pd-metric metal-text">9.2x<small>Lead Growth / 6 Wks</small></span></div>
+                    <div class="pd-body">
+                        <div class="pd-top"><h3>Lumen Fitness: Growth Campaign</h3><span class="pd-industry">Fitness &amp; Health</span></div>
+                        <p class="pd-client">Client: Lumen Fitness</p>
+                        <div class="pd-tags"><span>Digital Marketing</span><span>Paid Ads</span><span>Content Creation</span></div>
+                        <div class="pd-tags pd-tech"><span>Meta Ads Manager</span><span>Google Analytics</span><span>CRM</span></div>
+                        <button class="btn-ghost pd-open" data-project="lumen-fitness">View Case Study →</button>
+                    </div>
+                </article>
+
+                <article class="portfolio-detail-card">
+                    <div class="pd-cover"><img src="https://images.pexels.com/photos/7662057/pexels-photo-7662057.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop" alt="Pathly booking app interface project cover" loading="lazy" /><span class="pd-metric metal-text">40s<small>Avg. Booking Time</small></span></div>
+                    <div class="pd-body">
+                        <div class="pd-top"><h3>Pathly: Booking App Interface</h3><span class="pd-industry">Tech / Startups</span></div>
+                        <p class="pd-client">Client: Pathly</p>
+                        <div class="pd-tags"><span>UI / UX Design</span><span>Product Design</span></div>
+                        <div class="pd-tags pd-tech"><span>Figma</span><span>React Prototype</span><span>Usability Testing</span></div>
+                        <button class="btn-ghost pd-open" data-project="pathly">View Case Study →</button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CASE STUDY MODAL ─── -->
+    <div class="pd-modal-overlay" id="pdModalOverlay">
+        <div class="pd-modal" role="dialog" aria-modal="true" aria-labelledby="pdModalTitle">
+            <button class="pd-modal-close" id="pdModalClose" aria-label="Close case study">✕</button>
+            <div class="pd-modal-cover"><img id="pdModalImg" src="" alt="" /></div>
+            <div class="pd-modal-body">
+                <span class="pd-industry" id="pdModalIndustry"></span>
+                <h3 id="pdModalTitle"></h3>
+                <p class="pd-client" id="pdModalClient"></p>
+                <div class="pd-tags" id="pdModalServices"></div>
+                <div class="pd-modal-grid">
+                    <div><h5>Challenge</h5><p id="pdModalChallenge"></p></div>
+                    <div><h5>Solution</h5><p id="pdModalSolution"></p></div>
+                </div>
+                <h5>Results</h5>
+                <ul class="check-list" id="pdModalResults"></ul>
+                <div class="pd-modal-tech"><span>Technologies:</span><div class="pd-tags" id="pdModalTech"></div></div>
+                <div class="pd-modal-actions">
+                    <a href="#contact" class="btn-primary" id="pdModalCta">Start a Similar Project</a>
+                    <a href="https://wa.me/923341243793" target="_blank" class="btn-ghost">Ask About This Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── REAL RESULTS (TEXT-ONLY) ─── -->
+    <section class="reveal" id="transform">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></div>
+                <span class="tag">Real Results</span>
+                <h2>The transformation, in outcomes.</h2>
+                <p style="margin-left:auto;margin-right:auto;">A cluttered, dated storefront rebuilt into something that actually looks like it belongs to a real brand. Here's what changed.</p>
+            </div>
+            <div class="results-grid reveal stagger-parent">
+                <div class="result-stat">
+                    <span class="metal-text">+34%</span>
+                    <p>Increase in checkout conversion after the rebuild</p>
+                </div>
+                <div class="result-stat">
+                    <span class="metal-text">9.2x</span>
+                    <p>Lead growth within 6 weeks of the new brand identity</p>
+                </div>
+                <div class="result-stat">
+                    <span class="metal-text">40s</span>
+                    <p>Average booking time on the redesigned interface</p>
+                </div>
+                <div class="result-stat">
+                    <span class="metal-text">6+</span>
+                    <p>Touchpoints unified under one consistent identity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PORTFOLIO GALLERY ─── -->
+    <section class="reveal" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5-4.5 4.5M11 18l-3-3-5 5"/></svg></div>
+                <span class="tag">Portfolio Gallery</span>
+                <h2>A closer look at the craft.</h2>
+                <p>Browse recent output across logo design, website builds and social creatives.</p>
+            </div>
+            <div class="pricing-tabs reveal" style="justify-content:center;">
+                <button class="gtab active" data-gtab="logos">Logo Design</button>
+                <button class="gtab" data-gtab="sites">Website Design</button>
+                <button class="gtab" data-gtab="social">Social Creatives</button>
+            </div>
+            <div class="gallery-panel active reveal" id="logos" data-gpanel>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://i.pinimg.com/736x/e8/2f/c5/e82fc553f363ee732f3081acb182b85d.jpg" alt="Colorful modern logo typography on dark background" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/a1/1a/c7/a11ac72abbb7438c3c5b784df79a2b0a.jpg" alt="Minimalist logo mark on textured paper" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://images.pexels.com/photos/9008223/pexels-photo-9008223.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Brand logo signage design" loading="lazy" /></div>
+                    <div class="gallery-item logo-showcase"><img src="https://i.pinimg.com/736x/69/ca/89/69ca89345baa4b1adbcc9d890d390f70.jpg" alt="Obsidian Solution finished logo design" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/736x/76/6a/f2/766af24891ecb0fc969656cd3d1ecfce.jpg" alt="Logo design sketches with color palette" loading="lazy" /></div>
+                    <div class="gallery-item logo-showcase"><img src="https://i.pinimg.com/736x/14/2b/ff/142bff4a4535bd143d7b24803d51743b.jpg" alt="Obsidian Solution logo mark" loading="lazy" /></div>
+                </div>
+            </div>
+            <div class="gallery-panel" id="sites" data-gpanel>
+                <div class="gallery-grid">
+                    <div class="gallery-item wide"><img src="https://images.pexels.com/photos/890065/pexels-photo-890065.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Website" loading="lazy" /></div>
+                    <div class="gallery-item wide"><img src="https://images.pexels.com/photos/28347996/pexels-photo-28347996.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Website" loading="lazy" /></div>
+                    <div class="gallery-item wide"><img src="https://images.pexels.com/photos/574080/pexels-photo-574080.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Website" loading="lazy" /></div>
+                    <div class="gallery-item wide"><img src="https://images.pexels.com/photos/160107/pexels-photo-160107.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop" alt="Website" loading="lazy" /></div>
+                </div>
+            </div>
+            <div class="gallery-panel" id="social" data-gpanel>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/ad/46/87/ad4687d89b8a72c54b10fd7b2c917643.jpg" alt="Social" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/85/3d/00/853d00277201ff6050d9ac32bd96660f.jpg" alt="Social" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/41/68/98/416898d6193dcba74032aaffec4fef63.jpg" alt="Social" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/8e/56/3e/8e563e68edc8ca0897236341e5efeb2c.jpg" alt="Social" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/a1/f1/70/a1f1703a936c1e3c92817398abca3f40.jpg" alt="Social" loading="lazy" /></div>
+                    <div class="gallery-item"><img src="https://i.pinimg.com/1200x/92/5c/b8/925cb8b63781934840715b68b991121f.jpg" alt="Social" loading="lazy" /></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── OUR PROMISE / MANIFESTO with IMAGES ─── -->
+    <section class="reveal manifesto-section" id="promise">
+        <div class="wrap">
+            <div class="manifesto-wrap">
+                <div class="manifesto-text reveal-left">
+                    <span class="tag">🕊️ Our Promise</span>
+                    <h2>We don't promise overnight success.<br />We promise <span class="metal-text">strategic growth that lasts</span>.</h2>
+                    <p class="strong">Every iconic brand starts beneath the surface. Before recognition. Before success. Before influence. There is pressure. There is vision. There is relentless creativity. That is where Obsidian Solution exists.</p>
+                    <p>We don't create noise. We create meaning. We don't chase attention. We earn trust. We don't build campaigns. We build legacies.</p>
+                    <p style="margin-top:12px;font-family:var(--display);font-size:1.1rem;color:#ffffff;">Born from Pressure. Built for Impact.</p>
+                    <a href="#contact" class="btn-primary" style="margin-top:24px;">Start Your Legacy</a>
+                </div>
+                <div class="manifesto-image reveal-right">
+                    <img src="https://images.pexels.com/photos/5582592/pexels-photo-5582592.jpeg?auto=compress&cs=tinysrgb&w=800&h=640&fit=crop" alt="Obsidian brand craft" loading="lazy" />
+                    <div class="glow-overlay"></div>
+                    <div class="badge-pulse">
+                        <img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:28px;height:28px;border-radius:50%;" />
+                        <div><strong>Black Obsidian</strong><br /><small style="font-size:.7rem;color:var(--ink-dim);">Born in fire · shaped under pressure</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── DETAILED SERVICES ─── -->
+    <section class="reveal" id="our-service">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg></div>
+                <span class="tag">Our Service</span>
+                <h2>Crafted with precision. Delivered with purpose.</h2>
+            </div>
+            <div class="service-row reveal-left">
+                <div class="service-row-img"><img src="https://images.pexels.com/photos/5582864/pexels-photo-5582864.jpeg?auto=compress&cs=tinysrgb&w=700&h=560&fit=crop" alt="Logo and branding" loading="lazy" /></div>
+                <div class="service-row-text">
+                    <div class="service-block"><h3>Logo Designing</h3><p>We create unique, memorable, and professional logos that represent your brand identity and leave a lasting impression.</p><ul class="check-list"><li>Custom Logo Concepts</li><li>Modern &amp; Minimal Styles</li><li>Brand-Focused Design</li></ul></div>
+                    <div class="service-block"><h3>Branding</h3><p>We build strong brand identities that connect with your audience and position your business for long-term success.</p><ul class="check-list"><li>Brand Strategy</li><li>Visual Identity</li><li>Brand Guidelines</li></ul></div>
+                </div>
+            </div>
+            <div class="service-row reverse reveal-right">
+                <div class="service-row-img"><img src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=700&h=560&fit=crop" alt="Web and social" loading="lazy" /></div>
+                <div class="service-row-text">
+                    <div class="service-block"><h3>Web Development</h3><p>We develop responsive, high-performance websites tailored to your business goals and customer needs.</p><ul class="check-list"><li>Websites</li><li>E-Commerce Solutions</li><li>Website Optimization</li></ul></div>
+                    <div class="service-block"><h3>Social Media Marketing</h3><p>We help brands grow online presence and engagement through strategic social media campaigns.</p><ul class="check-list"><li>Content Strategy</li><li>Paid Advertising</li><li>Audience Growth</li></ul></div>
+                </div>
+            </div>
+            <div class="service-row reveal-left">
+                <div class="service-row-img"><img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=700&h=560&fit=crop" alt="SEO and video" loading="lazy" /></div>
+                <div class="service-row-text">
+                    <div class="service-block"><h3>Search Engine Optimization</h3><p>We improve your website visibility and rankings to drive organic traffic and qualified leads.</p><ul class="check-list"><li>On-Page SEO</li><li>Technical SEO</li><li>Keyword Strategy</li></ul></div>
+                    <div class="service-block"><h3>Video Editing</h3><p>We create engaging and professional video content that enhances your brand message and captures attention.</p><ul class="check-list"><li>Promotional Videos</li><li>Social Media Reels</li><li>Motion Graphics</li></ul></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROCESS ─── -->
+    <section class="reveal" id="process" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head reveal-right">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+                <span class="tag">Our Forge Process</span>
+                <h2>Five stages. One relentless standard.</h2>
+            </div>
+            <div class="process-list reveal stagger-parent">
+                <div class="process-row"><span class="pnum">01</span><h4>Discover</h4><p>Understanding your business, audience and competitors before a single pixel is placed.</p></div>
+                <div class="process-row"><span class="pnum">02</span><h4>Strategize</h4><p>Creating the blueprint: the foundation every other decision is built on.</p></div>
+                <div class="process-row"><span class="pnum">03</span><h4>Forge</h4><p>Designing and developing with precision, shaped under pressure just like obsidian glass.</p></div>
+                <div class="process-row"><span class="pnum">04</span><h4>Launch</h4><p>Introducing your brand to the world, tested and polished across every device.</p></div>
+                <div class="process-row"><span class="pnum">05</span><h4>Scale</h4><p>Growing through continuous optimization, so momentum never stalls after launch.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TOOLKIT MARQUEE ─── -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <span><i></i>FIGMA</span><span><i></i>WEBFLOW</span><span><i></i>REACT</span><span><i></i>SHOPIFY</span><span><i></i>META ADS</span><span><i></i>GOOGLE ANALYTICS</span><span><i></i>WORDPRESS</span><span><i></i>FRAMER</span><span><i></i>ADOBE SUITE</span>
+        </div>
+    </div>
+
+    <!-- ─── INSTANT ESTIMATE ─── -->
+    <section class="reveal" id="estimate">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 10h2M12 10h2M16 10h2M8 13.5h2M12 13.5h2M16 13.5h2M8 17h2M12 17h2M16 17h2"/></svg></div>
+                <span class="tag">Instant Estimate</span>
+                <h2>Not sure what it costs? Build your own package.</h2>
+                <p style="margin-left:auto;margin-right:auto;">Tick the services you need and watch the estimate update, then send it straight to us on WhatsApp for an exact quote.</p>
+            </div>
+            <div class="estimate-box reveal">
+                <div class="est-options">
+                    <div class="est-group"><h4>Website</h4><label class="est-check"><span class="est-label"><input type="checkbox" data-price="35000" data-label="Starter Website" />Starter Website</span><span class="est-price">PKR 35,000</span></label><label class="est-check"><span class="est-label"><input type="checkbox" data-price="75000" data-label="Growth Website" />Growth Website</span><span class="est-price">PKR 75,000</span></label></div>
+                    <div class="est-group"><h4>Design</h4><label class="est-check"><span class="est-label"><input type="checkbox" data-price="15000" data-label="Logo Essentials" />Logo Essentials</span><span class="est-price">PKR 15,000</span></label><label class="est-check"><span class="est-label"><input type="checkbox" data-price="40000" data-label="Brand System" />Brand System</span><span class="est-price">PKR 40,000</span></label></div>
+                    <div class="est-group"><h4>Marketing (per month)</h4><label class="est-check"><span class="est-label"><input type="checkbox" data-price="25000" data-label="Launch Marketing" />Launch Marketing</span><span class="est-price">PKR 25,000/mo</span></label><label class="est-check"><span class="est-label"><input type="checkbox" data-price="60000" data-label="Accelerate Marketing" />Accelerate Marketing</span><span class="est-price">PKR 60,000/mo</span></label></div>
+                </div>
+                <div class="est-summary">
+                    <span class="tag">Your Estimate</span>
+                    <div class="est-total">PKR <span id="estTotal" class="metal-text">0</span></div>
+                    <p>Approximate total based on what you've selected. Final quote may vary slightly with exact scope.</p>
+                    <a href="https://wa.me/923341243793" id="estWhatsapp" target="_blank" class="btn-wa">Get Exact Quote →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PRICING ─── -->
+    <section class="reveal" id="pricing" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head reveal-right">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v3H5.5"/><path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19H20a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="13" r="1.3"/></svg></div>
+                <span class="tag">Investment</span>
+                <h2>One studio. One promise. <span class="metal-text">Turning Clicks into Culture.</span></h2>
+                <p>No confusing tiers to compare across services, just three complete, all-in bundles covering website, brand and growth together. Every package below is <strong style="color:#ffffff;">30% off</strong> for a limited time.</p>
+            </div>
+            <div class="pkg-spotlight reveal">
+                <div class="price-card metallic pkg-1">
+                    <span class="discount-tag">30% OFF</span>
+                    <img class="price-card-logo" src="logo-icon.png" alt="Obsidian Solution" loading="lazy" />
+                    <div class="price-tier-icon"><svg viewBox="0 0 24 24"><path d="M12 2c1 3-1 4-1 6a3 3 0 0 0 6 0c1.5 2 2 4 2 6a7 7 0 1 1-14 0c0-4 3-6 4-9 1 1 2 2 3-3z" stroke-linejoin="round" /></svg></div>
+                    <span class="ptier">Basic: IGNITE</span>
+                    <div class="price-original">PKR 43,000 – 57,000</div>
+                    <div class="pamount"><sup>PKR</sup> 30,000<span class="pkg-price-range"> – 40,000</span></div>
+                    <p class="pdesc">A focused starter bundle to launch your site and social presence together.</p>
+                    <ul>
+                        <li>Website development (3 pages)</li>
+                        <li>3 logo concepts</li>
+                        <li>10 posts for Instagram &amp; Facebook</li>
+                        <li>2 reels editing (15 seconds)</li>
+                    </ul>
+                    <a href="https://wa.me/923341243793?text=Hi%2C%20I%27m%20interested%20in%20the%20IGNITE%20package%20(code%20OBSIDIAN30)." target="_blank" class="btn-ghost">Claim IGNITE →</a>
+                </div>
+                <div class="price-card metallic featured pkg-2">
+                    <span class="discount-tag">30% OFF</span>
+                    <span class="price-badge">Most Popular</span>
+                    <img class="price-card-logo" src="logo-icon.png" alt="Obsidian Solution" loading="lazy" />
+                    <div class="price-tier-icon"><svg viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.5 7-6.5 0-3-2-5-3.5-7.5-.5 2-1.5 3-2.5 3 .5-3-1-5.5-3-7-.5 3-2 5-4 7C4 12 3 13.5 3 15c0 3.5 3 6 6 6" /><path d="M12 21c1.8 0 3-1.2 3-3 0-1.5-1-2.5-1.7-3.7-.3 1-1 1.5-1.3 1.5.2-1.5-.5-2.7-1.5-3.5-.2 1.5-1 2.5-2 3.5-.7.7-1.5 1.5-1.5 2.7 0 1.8 1.7 3 4 3" /></svg></div>
+                    <span class="ptier">Advance: MAGMA</span>
+                    <div class="price-original">PKR 79,000 – 100,000</div>
+                    <div class="pamount"><sup>PKR</sup> 55,000<span class="pkg-price-range"> – 70,000</span></div>
+                    <p class="pdesc">A full brand + growth bundle for businesses ready to scale their presence.</p>
+                    <ul>
+                        <li>Website development (7 pages)</li>
+                        <li>5 logo concepts</li>
+                        <li>Social media management</li>
+                        <li>Meta Ads</li>
+                        <li>Video editing</li>
+                        <li>Video shoot</li>
+                        <li>Content writing</li>
+                        <li>3-month social media calendar</li>
+                        <li>CSR for 1 month</li>
+                    </ul>
+                    <a href="https://wa.me/923341243793?text=Hi%2C%20I%27m%20interested%20in%20the%20MAGMA%20package%20(code%20OBSIDIAN30)." target="_blank" class="btn-primary">Claim MAGMA →</a>
+                </div>
+                <div class="price-card metallic pkg-3">
+                    <span class="discount-tag">30% OFF</span>
+                    <img class="price-card-logo" src="logo-icon.png" alt="Obsidian Solution" loading="lazy" />
+                    <div class="price-tier-icon"><svg viewBox="0 0 24 24"><path d="M12 2l6 6-6 14L6 8z" stroke-linejoin="round" /><path d="M6 8h12M9.5 8L12 22M14.5 8L12 22" /></svg></div>
+                    <span class="ptier">Premium: OBSIDIAN</span>
+                    <div class="price-original">PKR 136,000 – 171,000</div>
+                    <div class="pamount"><sup>PKR</sup> 95,000<span class="pkg-price-range"> – 120,000</span></div>
+                    <p class="pdesc">The complete package: full-funnel website, brand and growth management.</p>
+                    <ul>
+                        <li>Website development (10 pages)</li>
+                        <li>5 logo concepts</li>
+                        <li>Complete social media management</li>
+                        <li>5-month social media calendar</li>
+                        <li>Meta Ads</li>
+                        <li>Complete SEO</li>
+                        <li>Google Ads</li>
+                        <li>Video editing</li>
+                        <li>Product shoot</li>
+                        <li>Content writing for 5 months</li>
+                        <li>CSR for 3 months</li>
+                    </ul>
+                    <a href="https://wa.me/923341243793?text=Hi%2C%20I%27m%20interested%20in%20the%20OBSIDIAN%20package%20(code%20OBSIDIAN30)." target="_blank" class="btn-ghost">Claim OBSIDIAN →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── GUARANTEE ─── -->
+    <section class="reveal" id="guarantee">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <span class="tag">Our Guarantee</span>
+                <h2>Work backed by real guarantees, not just promises.</h2>
+                <p style="margin-left:auto;margin-right:auto;">No vague assurances. Here's exactly what you can hold us to on every project.</p>
+            </div>
+            <div class="why-grid reveal stagger-parent">
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h4>On-Time Delivery</h4><p>We commit to a launch date upfront. If we slip on our end, you get priority support at no extra cost.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><h4>Revisions Until It's Right</h4><p>Unlimited design revisions during the concept phase, so the final direction actually feels like your brand.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M7 15h4"/></svg></div><h4>Transparent Payments</h4><p>Clear milestone-based payments explained before we start, no surprise invoices mid-project.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg></div><h4>30-Day Bug Fix Window</h4><p>Any technical issue found within 30 days of launch is fixed free. No debate, no upsell.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section class="reveal" id="faq">
+        <div class="wrap">
+            <div class="section-head reveal-left">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.2 1-1.2 2"/><circle cx="12" cy="16.7" r=".3"/></svg></div>
+                <span class="tag">Questions</span>
+                <h2>Frequently asked, honestly answered.</h2>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item open"><button class="faq-q"><span>How long does a typical website take to launch?</span><span class="plus">+</span></button><div class="faq-a"><p>Most Starter and Growth sites launch within 7–14 days of final content being received. Enterprise builds vary based on scope and typically run 3–6 weeks.</p></div></div>
+                <div class="faq-item"><button class="faq-q"><span>Do you offer ongoing support after launch?</span><span class="plus">+</span></button><div class="faq-a"><p>Yes, every website package includes a post-launch support window, and we offer monthly care plans for updates, hosting and security beyond that.</p></div></div>
+                <div class="faq-item"><button class="faq-q"><span>Can I combine website, design and marketing packages?</span><span class="plus">+</span></button><div class="faq-a"><p>Absolutely, most of our clients bundle two or three services. We'll put together a custom quote once we understand your goals.</p></div></div>
+                <div class="faq-item"><button class="faq-q"><span>What do you need from me to get started?</span><span class="plus">+</span></button><div class="faq-a"><p>A short brief, your brand assets (if any), and target audience details. We'll guide you through everything else during onboarding.</p></div></div>
+                <div class="faq-item"><button class="faq-q"><span>Do you work with businesses outside Karachi?</span><span class="plus">+</span></button><div class="faq-a"><p>Yes, we work with clients across Pakistan and internationally. Everything is coordinated over WhatsApp, calls and email.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS (SINGLE ROW) ─── -->
+    <section class="reveal test-marquee" style="background:var(--obsidian-1);padding-top:80px;padding-bottom:80px;">
+        <div class="wrap section-head center reveal" style="margin-bottom:40px;">
+            <div class="icon-badge" style="margin-left:auto;margin-right:auto;"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M7 15H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3c0 3-1 4.5-3 5.5"/><path d="M17 15h-2a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3c0 3-1 4.5-3 5.5"/></svg></div>
+            <span class="tag">Client Words</span>
+            <h2>What Our Clients Say</h2>
+            <p style="margin-left:auto;margin-right:auto;">Obsidian Solution has successfully delivered high-quality digital solutions to businesses across various industries, helping them grow and scale with confidence.</p>
+        </div>
+        <div class="wrap">
+            <div class="counter-row reveal" style="margin-bottom:56px;">
+                <div><b class="count-up metal-text" data-target="150" data-suffix="+">0</b><span>Success Projects</span></div>
+                <div><b class="count-up metal-text" data-target="40" data-suffix="+">0</b><span>Happy Clients</span></div>
+                <div><b class="count-up metal-text" data-target="4.9" data-decimal="1" data-suffix="/5">0</b><span>Average Rating</span></div>
+                <div><b class="count-up metal-text" data-target="15" data-suffix="+">0</b><span>Ongoing Retainers</span></div>
+            </div>
+        </div>
+        <div class="testimonials-wrap">
+            <div class="test-controls">
+                <span class="test-swipe-hint">← Swipe or use arrows →</span>
+                <div class="test-arrows">
+                    <button class="arrow-btn-sm" id="testPrev" aria-label="Previous testimonial">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="arrow-btn-sm" id="testNext" aria-label="Next testimonial">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="test-track" id="testTrack">
+                <div class="test-card"><p>"Obsidian Solution rebuilt our entire online store: cleaner, faster, and it actually converts now."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=25" alt="Ali Raza" loading="lazy" /><div><b>Ali Raza</b><span>Founder, Nova Retail</span></div></div></div>
+                <div class="test-card"><p>"Our new brand identity feels premium. Every touchpoint finally looks like one company."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=32" alt="Sara Khan" loading="lazy" /><div><b>Sara Khan</b><span>Owner, Ferro Coffee</span></div></div></div>
+                <div class="test-card"><p>"Leads went from a trickle to a flood within six weeks of handing them our ad accounts."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=15" alt="Bilal Ahmed" loading="lazy" /><div><b>Bilal Ahmed</b><span>Director, Lumen Fitness</span></div></div></div>
+                <div class="test-card"><p>"The team is fast, communicative, and genuinely cares about the outcome, not just the invoice."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=48" alt="Ayesha Malik" loading="lazy" /><div><b>Ayesha Malik</b><span>CEO, Pathly</span></div></div></div>
+                <div class="test-card"><p>"Obsidian Solution rebuilt our entire online store: cleaner, faster, and it actually converts now."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=25" alt="Ali Raza" loading="lazy" /><div><b>Ali Raza</b><span>Founder, Nova Retail</span></div></div></div>
+                <div class="test-card"><p>"Our new brand identity feels premium. Every touchpoint finally looks like one company."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=32" alt="Sara Khan" loading="lazy" /><div><b>Sara Khan</b><span>Owner, Ferro Coffee</span></div></div></div>
+                <div class="test-card"><p>"Leads went from a trickle to a flood within six weeks of handing them our ad accounts."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=15" alt="Bilal Ahmed" loading="lazy" /><div><b>Bilal Ahmed</b><span>Director, Lumen Fitness</span></div></div></div>
+                <div class="test-card"><p>"The team is fast, communicative, and genuinely cares about the outcome, not just the invoice."</p><div class="test-who"><img src="https://i.pravatar.cc/100?img=48" alt="Ayesha Malik" loading="lazy" /><div><b>Ayesha Malik</b><span>CEO, Pathly</span></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── GUARANTEE ─── -->
+    <section class="reveal">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <span class="tag">Our Guarantee</span>
+                <h2>What you can count on, every project.</h2>
+            </div>
+            <div class="why-grid reveal stagger-parent">
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h4>On-Time Delivery</h4><p>We commit to a launch date at kickoff. If we slip past it for reasons on our end, you get priority support free.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 4v4h-4"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 20v-4h4"/></svg></div><h4>Revisions Included</h4><p>Every package includes rounds of revisions clearly scoped up front, so feedback never feels like an extra invoice.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12 19 4"/><path d="M16 7l2.5 2.5"/><path d="M19 4l1.5 1.5"/></svg></div><h4>You Own Everything</h4><p>Source files, code and design assets are handed over in full at project close, nothing held hostage.</p></div>
+                <div class="why-card"><div class="icon-badge"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 4h16v11H8l-4 4z"/><path d="M8 8h8M8 11.2h5"/></svg></div><h4>Clear Communication</h4><p>One dedicated point of contact and weekly updates, so you always know exactly where your project stands.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── COMPARISON TABLE ─── -->
+    <section class="reveal" style="background:var(--obsidian-1);">
+        <div class="wrap">
+            <div class="section-head center reveal">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8l-3 5a3 3 0 0 0 6 0z"/><path d="M19 8l-3 5a3 3 0 0 0 6 0z"/><path d="M5 8h14M9 5l3-1 3 1"/></svg></div>
+                <span class="tag">The Difference</span>
+                <h2>Others create content. We create culture.</h2>
+                <p style="margin-left:auto;margin-right:auto;">Others design logos. We forge identities. Others run ads. We build momentum. Others chase trends. We build timeless brands.</p>
+            </div>
+            <div class="compare-table reveal">
+                <div class="compare-row compare-head"><div>What you get</div><div>Obsidian Solution</div><div>Typical Agency</div></div>
+                <div class="compare-row"><div>Fixed, transparent pricing</div><div class="compare-yes">✓</div><div class="compare-no">✕</div></div>
+                <div class="compare-row"><div>Direct WhatsApp access to the team</div><div class="compare-yes">✓</div><div class="compare-no">✕</div></div>
+                <div class="compare-row"><div>7–14 day website turnaround</div><div class="compare-yes">✓</div><div class="compare-no">3–8 weeks</div></div>
+                <div class="compare-row"><div>Website, design &amp; marketing under one roof</div><div class="compare-yes">✓</div><div class="compare-no">✕</div></div>
+                <div class="compare-row"><div>Full source files handed over</div><div class="compare-yes">✓</div><div class="compare-no">✕</div></div>
+                <div class="compare-row"><div>Revisions clearly scoped up front</div><div class="compare-yes">✓</div><div class="compare-no">✕</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CTA BANNER ─── -->
+    <section class="reveal cta-banner">
+        <div class="wrap">
+            <h2>Ready to <span class="metal-text">Forge Your Brand</span>?</h2>
+            <p>Tell us about your project and we'll get back to you within one business day with a clear plan and quote.</p>
+            <div class="cta-actions">
+                <a href="https://wa.me/923341243793" target="_blank" class="btn-wa">Chat on WhatsApp</a>
+                <a href="tel:+923341243793" class="btn-ghost">Call +92 334 1243793</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section class="reveal" id="contact">
+        <div class="wrap">
+            <div class="section-head reveal-right">
+                <div class="icon-badge sec-icon"><svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+                <span class="tag">Get In Touch</span>
+                <h2>Ready to forge your brand?</h2>
+                <p>Fill in a few details and we'll come back with a tailored plan and quote, usually within one business day.</p>
+            </div>
+            <div class="contact-grid reveal">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row"><div class="field"><label>Full Name</label><input type="text" placeholder="Your name" required /></div><div class="field"><label>Email</label><input type="email" placeholder="you@company.com" required /></div></div>
+                    <div class="form-row"><div class="field"><label>WhatsApp Number</label><input type="tel" placeholder="+92 334 1243793" /></div><div class="field"><label>Interested In</label><select><option>Website Package</option><option>Design Package</option><option>Marketing Package</option><option>Full Bundle</option></select></div></div>
+                    <div class="field"><label>Project Details</label><textarea placeholder="Tell us a bit about your business and goals..." required></textarea></div>
+                    <button type="submit" class="btn-primary form-submit">Send Message</button>
+                    <div class="form-note" id="formNote">Thanks! Your message has been noted. We'll reach out on WhatsApp or email shortly.</div>
+                </form>
+                <div>
+                    <div class="contact-info-card"><h5>Email</h5><a href="mailto:hello@obsidiansolution.agency">hello@obsidiansolution.agency</a></div>
+                    <div class="contact-info-card"><h5>WhatsApp / Phone</h5><a href="https://wa.me/923341243793">+92 334 1243793</a></div>
+                    <div class="contact-info-card"><h5>Follow Us</h5><div class="social-inline"><a href="https://www.facebook.com/share/p/1B8bsjdzEi/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg></a><a href="https://www.instagram.com/p/DbTTiT3sjRz/?igsh=a3hyNTlzaWh6eXFo" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38C1.35 2.67.94 3.34.63 4.13c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.33 1.35 20.66.94 19.87.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44z"/></svg></a></div></div>
+                    <div class="contact-map"><div class="map-pin"><i></i><span>Karachi, Pakistan</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#top" class="logo">
+                        <span class="mark"><img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:34px;height:34px;border-radius:50%;" /></span>
+                        <span class="word"><b>OBSIDIAN <em class="metal-text">SOLUTION</em></b><small>Born from Pressure. Built for Impact.</small></span>
+                    </a>
+                    <p>Forging brands with strategy, creativity, and precision. Turning Clicks into Culture.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/share/p/1B8bsjdzEi/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg></a>
+                        <a href="https://www.instagram.com/p/DbTTiT3sjRz/?igsh=a3hyNTlzaWh6eXFo" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38C1.35 2.67.94 3.34.63 4.13c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.33 1.35 20.66.94 19.87.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44z"/></svg></a>
+                        <a href="https://wa.me/923341243793" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.25-8.24M8.53 6.85c-.16 0-.43.06-.66.31s-.87.86-.87 2.08.9 2.42 1.02 2.58 1.76 2.83 4.36 3.86c2.15.86 2.59.69 3.06.64s1.49-.6 1.7-1.19.21-1.08.15-1.19-.23-.17-.48-.29-1.49-.74-1.72-.82-.4-.13-.56.13-.64.82-.79.98-.29.19-.54.06a6.87 6.87 0 0 1-2.02-1.25 7.6 7.6 0 0 1-1.4-1.74c-.15-.25-.02-.39.11-.51s.25-.29.38-.44.16-.25.25-.42.04-.31-.02-.44-.56-1.36-.77-1.86-.4-.43-.56-.44-.32-.01-.5-.01"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col"><h5>Studio</h5><ul><li><a href="#who-we-are">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#advanced">Technology</a></li></ul></div>
+                <div class="footer-col"><h5>Services</h5><ul><li><a href="#services">Web Development</a></li><li><a href="#services">Graphic Design</a></li><li><a href="#services">Digital Marketing</a></li><li><a href="#services">UI / UX</a></li></ul></div>
+                <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@obsidiansolution.agency">hello@obsidiansolution.agency</a></li><li><a href="https://wa.me/923341243793">+92 334 1243793</a></li><li><span>Karachi, Pakistan</span></li></ul></div>
+            </div>
+            <div class="footer-bottom"><span>© 2026 Obsidian Solution. All rights reserved.</span><span>Born from Pressure. Built for Impact.</span></div>
+        </div>
+    </footer>
+
+    <!-- ─── WHATSAPP CHATBOT POPUP ─── -->
+    <div class="wa-popup" id="waPopup">
+        <div class="wa-popup-head">
+            <div class="wa-popup-avatar">
+                <img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:24px;height:24px;border-radius:50%;" />
+            </div>
+            <div class="wa-who"><b>Obsidian Bot</b><span id="waStatus">Online now</span></div>
+            <button class="wa-popup-close" id="waClose" aria-label="Close chat">✕</button>
+        </div>
+        <div class="wa-popup-body">
+            <div class="wa-chat-log" id="waChatLog"></div>
+            <div class="wa-options" id="waOptions"></div>
+            <form class="wa-type-row" id="waTypeForm">
+                <input type="text" id="waTypeInput" placeholder="Or type your own question…" autocomplete="off" />
+                <button type="submit" aria-label="Send">➤</button>
+            </form>
+            <a href="https://wa.me/923341243793" target="_blank" class="btn-wa" id="waStart">Start Chat on WhatsApp →</a>
+        </div>
+    </div>
+
+    <!-- ─── WHATSAPP FLOAT (GREEN) ─── -->
+    <button class="whatsapp-float" id="waToggle" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.25-8.24M8.53 6.85c-.16 0-.43.06-.66.31s-.87.86-.87 2.08.9 2.42 1.02 2.58 1.76 2.83 4.36 3.86c2.15.86 2.59.69 3.06.64s1.49-.6 1.7-1.19.21-1.08.15-1.19-.23-.17-.48-.29-1.49-.74-1.72-.82-.4-.13-.56.13-.64.82-.79.98-.29.19-.54.06a6.87 6.87 0 0 1-2.02-1.25 7.6 7.6 0 0 1-1.4-1.74c-.15-.25-.02-.39.11-.51s.25-.29.38-.44.16-.25.25-.42.04-.31-.02-.44-.56-1.36-.77-1.86-.4-.43-.56-.44-.32-.01-.5-.01"/></svg>
+    </button>
+
+    <!-- ─── BACK TO TOP ─── -->
+    <button id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <!-- ─── CLAIM DEAL BOTTOM BAR ─── -->
+    <div id="claimBar">
+        <div class="claim-inner">
+            <div class="claim-left">
+                <img class="logo-img" src="logo-icon.png" alt="Obsidian Solution logo" style="width:30px;height:30px;border-radius:50%;" />
+                <div class="claim-copy">
+                    <b>Limited Time: 30% OFF All Packages</b>
+                    <span>Offer applies to Website, Design &amp; Marketing bundles · code OBSIDIAN30</span>
+                </div>
+            </div>
+            <div class="claim-timer" id="claimTimer">
+                <div><b id="cHrs">00</b><span>Hrs</span></div>
+                <div><b id="cMin">14</b><span>Min</span></div>
+                <div><b id="cSec">59</b><span>Sec</span></div>
+            </div>
+            <div class="claim-actions">
+                <a href="https://wa.me/923341243793?text=Hi%2C%20I%27d%20like%20to%20claim%20my%2030%25%20discount%20(code%20OBSIDIAN30)." target="_blank" class="claim-btn">Claim Deal →</a>
+            </div>
+        </div>
+        <button class="claim-close" id="claimClose" aria-label="Close bar">✕</button>
+    </div>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script src="script.js"></script>
+
+</body>
+</html>
